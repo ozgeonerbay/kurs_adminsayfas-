@@ -1,0 +1,362 @@
+{
+  "appConstants": {
+    "solMenuBasliklari": [
+      "Müdürlükler",
+      "Birimler",
+      "Alt Birimler",
+      "Dönem",
+      "Branş",
+      "Alan (Alt Branşlar)",
+      "Dersler",
+      "Kur Filtrelemesi",
+      "Kurs Tanımlama (Yeni)"
+    ],
+    "donemler": [
+      "Cemil Meriç Kültür Sanat Sezonu",
+      "2025-2026 Kadın Aile Öğretim Sezonu",
+      "2025-2026 Naim Süleymanoğlu Spor Sezonu"
+    ],
+    "birimVerileri": {
+      "Kültür İşleri": [
+        "Dr.Kadir Topbaş Kültür Sanat Merkezi",
+        "Dede Torun Aktivite Merkezi"
+      ],
+      "Gençlik ve Spor": [
+        "15 Temmuz Gençlik Merkezi",
+        "Mehmet Öcalan Spor Kompleksi"
+      ],
+      "Kadın ve Aile": [
+        "Esma Biltacı Anne Çocuk Kampüsü"
+      ]
+    },
+    "bransVerileri": {
+      "Sanat Kursları": {
+        "Sahne Sanatları": [
+          "Tiyatro",
+          "Diksiyon",
+          "Drama",
+          "Hitabet",
+          "Radyo Sunuculuğu",
+          "Esenler Medya Akademisi"
+        ],
+        "Müzik": [
+          "Gitar",
+          "Piyano",
+          "Bağlama"
+        ],
+        "El Sanatları": [
+          "Ebru",
+          "Seramik",
+          "Çini boyama",
+          "Dikiş Nakış",
+          "Kendi Evinin Ustası ol"
+        ]
+      },
+      "Spor Kursları": {
+        "Takım Sporları": [
+          "Futbol",
+          "Basketbol"
+        ],
+        "Bireysel Sporlar": [
+          "Yüzme",
+          "Tenis",
+          "Serbest Yüzme",
+          "Dalış",
+          "Kürek Sporları"
+        ]
+      },
+      "Eğitim Kursları": {
+        "Akademik": [
+          "Okuma-Yazma",
+          "LGS Matematik",
+          "YKS Fizik",
+          "LGS Hazırlık",
+          "YKS Kampı"
+        ]
+      }
+    }
+  },
+  "uiTexts": {
+    "dashboardShell": {
+      "appBarTitle": "YS OTOMASYON"
+    },
+    "courseDefineView": {
+      "formTitle": "Yeni Kurs Ekleme Formu",
+      "birimLabel": "Birim *",
+      "birimValidation": "Birim seçiniz",
+      "altBirimLabel": "Alt Birim *",
+      "altBirimValidation": "Alt birim seçiniz",
+      "donemLabel": "Dönem / Sezon *",
+      "donemValidation": "Dönem seçiniz",
+      "bransLabel": "Branş *",
+      "bransValidation": "Branş seçiniz",
+      "alanLabel": "Alan (Alt Branş) *",
+      "alanValidation": "Alan seçiniz",
+      "dersLabel": "Ders *",
+      "dersValidation": "Ders seçiniz",
+      "derslikLabel": "Sınıf / Derslik *",
+      "derslikValidation": "Derslik yazınız",
+      "egitmenLabel": "Eğitmen *",
+      "egitmenValidation": "Eğitmen yazınız",
+      "sartlarLabel": "Kurs Kuralları / Şartlar",
+      "cinsiyetLabel": "Cinsiyet Kriteri",
+      "saveButtonText": "💾 Kursu Sisteme Kaydet",
+      "successMessage": "Kurs başarıyla sisteme eklendi!",
+      "cinsiyetOptions": ["Karma", "Erkek", "Kadın"]
+    },
+    "entityListPage": {
+      "emptyMessage": "Henüz kayıt bulunmuyor. Ekle butonu ile yeni kayıt oluşturun.",
+      "addButton": "Ekle",
+      "addDialogTitle": "Ekle",
+      "cancelButton": "İptal",
+      "saveButton": "Kaydet"
+    },
+    "filterContentPage": {
+      "recordCount": " kayıt bulundu",
+      "filterTitles": {
+        "filterCinsiyet": "Cinsiyet Filtrelemesi",
+        "filterEgitmen": "Eğitmen Filtrelemesi",
+        "filterKursiyer": "Kursiyer Filtrelemesi",
+        "filterSeviye": "Seviye Filtrelemesi",
+        "default": "Filtreleme"
+      },
+      "seviyeOptions": ["Başlangıç", "Orta", "İleri"],
+      "kursiyerPlaceholder": "Kayıt bekleniyor"
+    },
+    "activeCoursesPage": {
+      "title": "Aktif Kurslar",
+      "subtitle": "Toplam ",
+      "subtitleSuffix": " aktif kurs kaydı",
+      "emptyMessage": "Aktif kurs bulunmuyor.",
+      "tableHeaders": {
+        "ders": "Ders",
+        "birim": "Birim",
+        "altBirim": "Alt Birim",
+        "donem": "Dönem",
+        "egitmen": "Eğitmen",
+        "derslik": "Derslik",
+        "cinsiyet": "Cinsiyet"
+      }
+    },
+    "newCoursePage": {
+      "successMessage": "Kurs kaydedildi. Aktif Kurslar sayfasına yönlendirildiniz."
+    },
+    "rulesFormPage": {
+      "cinsiyetOptions": ["Karma", "Erkek", "Kadın"],
+      "seviyeOptions": ["Başlangıç", "Orta", "İleri", "Profesyonel"],
+      "minYasLabel": "Min Yaş *",
+      "minYasValidation": "Min yaş giriniz",
+      "invalidNumber": "Geçerli bir sayı giriniz",
+      "maxYasLabel": "Max Yaş *",
+      "maxYasValidation": "Max yaş giriniz",
+      "maxYasLessThanMin": "Max yaş min yaştan küçük olamaz",
+      "kontenjanLabel": "Kontenjan *",
+      "kontenjanValidation": "Kontenjan giriniz",
+      "invalidKontenjan": "Geçerli kontenjan giriniz",
+      "cinsiyetLabel": "Cinsiyet *",
+      "seviyeLabel": "Seviye *",
+      "aciklamaLabel": "Açıklama",
+      "aktifPasifLabel": "Aktif / Pasif",
+      "aktifStatus": "Kayıt aktif",
+      "pasifStatus": "Kayıt pasif",
+      "saveButton": "Kaydet",
+      "successMessage": " başarıyla kaydedildi."
+    }
+  },
+  "menuConfig": {
+    "sections": [
+      {
+        "items": [
+          {
+            "id": "mudurler",
+            "title": "Müdürlükler",
+            "description": "Belediye birim müdürlükleri ve yetki tanımları."
+          },
+          {
+            "id": "birimler",
+            "title": "Birimler",
+            "type": "expandable",
+            "description": "Kursların bağlı olduğu ana birimler."
+          },
+          {
+            "id": "alt_birimler",
+            "title": "Alt Birimler",
+            "type": "expandable",
+            "description": "Merkez, kampüs ve tesis bazlı alt birimler."
+          },
+          {
+            "id": "donemler",
+            "title": "Dönemler",
+            "type": "expandable",
+            "description": "Sezon ve dönem tanımları."
+          },
+          {
+            "id": "brans",
+            "title": "Branş",
+            "type": "expandable",
+            "description": "Sanat, spor ve diğer branş kategorileri."
+          },
+          {
+            "id": "alan",
+            "title": "Alan (Alt Branşlar)",
+            "type": "expandable",
+            "description": "Branş altındaki alan ve alt branş grupları."
+          },
+          {
+            "id": "dersler",
+            "title": "Dersler",
+            "type": "expandable",
+            "description": "Sistemde tanımlı ders ve atölye listesi."
+          }
+        ]
+      },
+      {
+        "label": "OPERASYONLAR",
+        "items": [
+          {
+            "id": "kur_filtreleme",
+            "title": "Kur Filtrelemesi",
+            "type": "operation",
+            "description": "Tüm kurs kayıtlarını filtreleyerek görüntüleyin."
+          },
+          {
+            "id": "kurs_tanimlama",
+            "title": "Kurs Tanımlama (Yeni)",
+            "type": "operation",
+            "description": "Yeni kurs kaydı oluşturun."
+          }
+        ]
+      }
+    ]
+  },
+  "navigationTree": {
+    "nodes": [
+      {
+        "id": "kurs_yonetimi",
+        "title": "Kurs Yönetimi",
+        "isSectionRoot": true,
+        "description": "Kurs hiyerarşisi ve tanım yapıları.",
+        "children": [
+          {
+            "id": "mudurler",
+            "title": "Müdürler",
+            "description": "Müdür kayıtları ve yetki tanımları."
+          },
+          {
+            "id": "birimler",
+            "title": "Birimler",
+            "description": "Ana birim tanımları."
+          },
+          {
+            "id": "alt_birimler",
+            "title": "Alt Birimler",
+            "description": "Merkez ve tesis bazlı alt birimler."
+          },
+          {
+            "id": "donem",
+            "title": "Dönem",
+            "description": "Sezon ve dönem tanımları."
+          },
+          {
+            "id": "brans",
+            "title": "Branş",
+            "description": "Branş kategorileri."
+          },
+          {
+            "id": "alan",
+            "title": "Alan (Alt branşlar)",
+            "description": "Alt branş ve alan tanımları."
+          },
+          {
+            "id": "dersler",
+            "title": "Dersler",
+            "description": "Ders ve atölye tanımları."
+          }
+        ]
+      },
+      {
+        "id": "kur_filtrelemesi",
+        "title": "Kur Filtrelemesi",
+        "isSectionRoot": true,
+        "description": "Kurs kayıtlarını kriterlere göre filtreleyin.",
+        "children": [
+          {
+            "id": "filter_cinsiyet",
+            "title": "Cinsiyet",
+            "description": "Cinsiyet kriterine göre filtreleme."
+          },
+          {
+            "id": "filter_egitmen",
+            "title": "Eğitmen",
+            "description": "Eğitmen bazlı filtreleme."
+          },
+          {
+            "id": "filter_kursiyer",
+            "title": "Kursiyer",
+            "description": "Kursiyer kayıtları ve filtreleme."
+          },
+          {
+            "id": "filter_seviye",
+            "title": "Seviye",
+            "description": "Seviye bazlı filtreleme."
+          },
+          {
+            "id": "filter_sartlar",
+            "title": "Şartlar",
+            "description": "Kurs şartları ve kriter tanımları."
+          }
+        ]
+      },
+      {
+        "id": "kurs_tanimlama",
+        "title": "Kurs Tanımlama",
+        "isSectionRoot": true,
+        "description": "Kurs oluşturma, kurallar ve raporlama.",
+        "children": [
+          {
+            "id": "siniflar_derslikler",
+            "title": "Sınıflar / Derslikler",
+            "description": "Sınıf ve derslik tanımları."
+          },
+          {
+            "id": "kurallar",
+            "title": "Kurallar",
+            "description": "Kurs katılım kuralları."
+          },
+          {
+            "id": "aktif_kurslar",
+            "title": "Aktif Kurslar",
+            "description": "Aktif kurs kayıtları tablosu."
+          },
+          {
+            "id": "kurs_raporlari",
+            "title": "Kurs Raporları",
+            "description": "Kurs istatistikleri ve raporlar."
+          },
+          {
+            "id": "yeni_kurs",
+            "title": "Yeni Kurs Oluştur",
+            "description": "Yeni kurs kaydı oluşturun."
+          }
+        ]
+      }
+    ]
+  },
+  "mockCourseData": {
+    "initialCourses": [
+      {
+        "id": 1,
+        "birim": "Kültür İşleri",
+        "altBirim": "Dr.Kadir Topbaş Kültür Sanat Merkezi",
+        "donem": "Cemil Meriç Kültür Sanat Sezonu",
+        "brans": "Sanat Kursları",
+        "alan": "El Sanatları",
+        "ders": "Ebru",
+        "derslik": "Atölye",
+        "cinsiyet": "Karma",
+        "egitmen": "Özge ÖNERBAY",
+        "sartlar": "Yok"
+      }
+    ]
+  }
+}

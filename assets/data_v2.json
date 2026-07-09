@@ -1,0 +1,1074 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kurs-yonetim-sistemi.com/schemas/data-v2.json",
+  "_meta": {
+    "version": "2.0.0",
+    "schemaVersion": "2020-12",
+    "createdAt": "2026-07-07T08:58:00Z",
+    "updatedAt": "2026-07-07T08:58:00Z",
+    "migratedFrom": "1.0.0",
+    "environment": "production",
+    "description": "Kurs Yönetim Sistemi - Enterprise Data Model",
+    "license": "MIT",
+    "author": "Kurs Yönetim Sistemi Team"
+  },
+  "system": {
+    "id": "kurs-yonetim-sistemi",
+    "name": "Kurs Yönetim Sistemi",
+    "shortName": "KYS",
+    "domain": "kurs-yonetim-sistemi.com",
+    "timezone": "Europe/Istanbul",
+    "locale": "tr-TR",
+    "currency": "TRY",
+    "supportedLocales": ["tr-TR", "en-US"],
+    "defaultLocale": "tr-TR",
+    "features": {
+      "multiLanguage": true,
+      "rbac": true,
+      "auditLog": true,
+      "versioning": true,
+      "caching": true
+    }
+  },
+  "organizations": {
+    "main": {
+      "id": "org_main",
+      "name": "Belediye",
+      "type": "municipality",
+      "code": "BLD",
+      "isActive": true,
+      "settings": {
+        "maxCoursesPerInstructor": 10,
+        "maxStudentsPerCourse": 30,
+        "defaultSessionDuration": 90,
+        "allowWaitlist": true
+      }
+    }
+  },
+  "departments": {
+    "hierarchy": [
+      {
+        "id": "dept_kultur",
+        "code": "KLT",
+        "name": "Kültür İşleri",
+        "parentId": null,
+        "level": 1,
+        "isActive": true,
+        "metadata": {
+          "icon": "theater_comedy",
+          "color": "#9C27B0",
+          "description": "Kültür ve sanat faaliyetleri"
+        }
+      },
+      {
+        "id": "dept_genclik",
+        "code": "GNC",
+        "name": "Gençlik ve Spor",
+        "parentId": null,
+        "level": 1,
+        "isActive": true,
+        "metadata": {
+          "icon": "sports_soccer",
+          "color": "#4CAF50",
+          "description": "Gençlik ve spor faaliyetleri"
+        }
+      },
+      {
+        "id": "dept_kadin",
+        "code": "KDN",
+        "name": "Kadın ve Aile",
+        "parentId": null,
+        "level": 1,
+        "isActive": true,
+        "metadata": {
+          "icon": "family_restroom",
+          "color": "#E91E63",
+          "description": "Kadın ve aile hizmetleri"
+        }
+      }
+    ],
+    "units": [
+      {
+        "id": "unit_kadir_topbas",
+        "code": "KTM",
+        "name": "Dr.Kadir Topbaş Kültür Sanat Merkezi",
+        "departmentId": "dept_kultur",
+        "type": "culture_center",
+        "address": {
+          "street": "Kültür Mahallesi",
+          "city": "İstanbul",
+          "district": "Esenler",
+          "postalCode": "34010"
+        },
+        "contact": {
+          "phone": "+90212XXXXXXX",
+          "email": "kadir-topbas@esenler.bel.tr"
+        },
+        "capacity": 500,
+        "isActive": true,
+        "facilities": ["theater", "workshop", "exhibition"]
+      },
+      {
+        "id": "unit_dede_torun",
+        "code": "DTA",
+        "name": "Dede Torun Aktivite Merkezi",
+        "departmentId": "dept_kultur",
+        "type": "activity_center",
+        "address": {
+          "street": "Aktivite Mahallesi",
+          "city": "İstanbul",
+          "district": "Esenler",
+          "postalCode": "34010"
+        },
+        "contact": {
+          "phone": "+90212XXXXXXX",
+          "email": "dede-torun@esenler.bel.tr"
+        },
+        "capacity": 300,
+        "isActive": true,
+        "facilities": ["workshop", "meeting_room"]
+      },
+      {
+        "id": "unit_15_temmuz",
+        "code": "15T",
+        "name": "15 Temmuz Gençlik Merkezi",
+        "departmentId": "dept_genclik",
+        "type": "youth_center",
+        "address": {
+          "street": "Gençlik Mahallesi",
+          "city": "İstanbul",
+          "district": "Esenler",
+          "postalCode": "34010"
+        },
+        "contact": {
+          "phone": "+90212XXXXXXX",
+          "email": "15-temmuz@esenler.bel.tr"
+        },
+        "capacity": 400,
+        "isActive": true,
+        "facilities": ["gym", "classroom", "sports_field"]
+      },
+      {
+        "id": "unit_mehmet_ocalan",
+        "code": "MOS",
+        "name": "Mehmet Öcalan Spor Kompleksi",
+        "departmentId": "dept_genclik",
+        "type": "sports_complex",
+        "address": {
+          "street": "Spor Mahallesi",
+          "city": "İstanbul",
+          "district": "Esenler",
+          "postalCode": "34010"
+        },
+        "contact": {
+          "phone": "+90212XXXXXXX",
+          "email": "mehmet-ocalan@esenler.bel.tr"
+        },
+        "capacity": 600,
+        "isActive": true,
+        "facilities": ["stadium", "pool", "gym", "tennis_court"]
+      },
+      {
+        "id": "unit_esma_biltaci",
+        "code": "EBA",
+        "name": "Esma Biltacı Anne Çocuk Kampüsü",
+        "departmentId": "dept_kadin",
+        "type": "family_campus",
+        "address": {
+          "street": "Aile Mahallesi",
+          "city": "İstanbul",
+          "district": "Esenler",
+          "postalCode": "34010"
+        },
+        "contact": {
+          "phone": "+90212XXXXXXX",
+          "email": "esma-biltaci@esenler.bel.tr"
+        },
+        "capacity": 250,
+        "isActive": true,
+        "facilities": ["classroom", "playground", "nursery"]
+      }
+    ]
+  },
+  "academic": {
+    "seasons": [
+      {
+        "id": "season_cemil_meric",
+        "code": "CMS",
+        "name": "Cemil Meriç Kültür Sanat Sezonu",
+        "type": "culture",
+        "startDate": "2024-09-01",
+        "endDate": "2025-06-30",
+        "isActive": true,
+        "registrationPeriod": {
+          "start": "2024-08-01",
+          "end": "2024-09-15"
+        }
+      },
+      {
+        "id": "season_kadin_aile",
+        "code": "KAS",
+        "name": "2025-2026 Kadın Aile Öğretim Sezonu",
+        "type": "education",
+        "startDate": "2025-09-01",
+        "endDate": "2026-06-30",
+        "isActive": true,
+        "registrationPeriod": {
+          "start": "2025-08-01",
+          "end": "2025-09-15"
+        }
+      },
+      {
+        "id": "season_naim_suleymanoglu",
+        "code": "NSS",
+        "name": "2025-2026 Naim Süleymanoğlu Spor Sezonu",
+        "type": "sports",
+        "startDate": "2025-09-01",
+        "endDate": "2026-06-30",
+        "isActive": true,
+        "registrationPeriod": {
+          "start": "2025-08-01",
+          "end": "2025-09-15"
+        }
+      }
+    ]
+  },
+  "curriculum": {
+    "categories": [
+      {
+        "id": "cat_education",
+        "code": "EDU",
+        "name": "Eğitim Kursları",
+        "nameEn": "Education Courses",
+        "order": 1,
+        "isActive": true,
+        "metadata": {
+          "icon": "school",
+          "color": "#2196F3",
+          "description": "Akademik ve eğitim odaklı kurslar"
+        },
+        "subcategories": [
+          {
+            "id": "sub_academic",
+            "code": "ACD",
+            "name": "Akademik",
+            "nameEn": "Academic",
+            "order": 1,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_okuma_yazma",
+                "code": "OY",
+                "name": "Okuma-Yazma",
+                "nameEn": "Literacy",
+                "level": "beginner",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 15,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_lgs_hazirlik",
+                "code": "LGH",
+                "name": "LGS Hazırlık",
+                "nameEn": "LGS Preparation",
+                "level": "intermediate",
+                "duration": 60,
+                "sessionCount": 30,
+                "maxStudents": 20,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_lgs_matematik",
+                "code": "LGM",
+                "name": "LGS Matematik",
+                "nameEn": "LGS Mathematics",
+                "level": "intermediate",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 18,
+                "prerequisites": ["crs_lgs_hazirlik"],
+                "isActive": true
+              },
+              {
+                "id": "crs_yks_fizik",
+                "code": "YKF",
+                "name": "YKS Fizik",
+                "nameEn": "YKS Physics",
+                "level": "advanced",
+                "duration": 56,
+                "sessionCount": 28,
+                "maxStudents": 15,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_yks_kamp",
+                "code": "YKK",
+                "name": "YKS Kampı",
+                "nameEn": "YKS Camp",
+                "level": "advanced",
+                "duration": 80,
+                "sessionCount": 40,
+                "maxStudents": 25,
+                "prerequisites": [],
+                "isActive": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cat_art",
+        "code": "ART",
+        "name": "Sanat Kursları",
+        "nameEn": "Art Courses",
+        "order": 2,
+        "isActive": true,
+        "metadata": {
+          "icon": "palette",
+          "color": "#9C27B0",
+          "description": "Sanat ve kültür odaklı kurslar"
+        },
+        "subcategories": [
+          {
+            "id": "sub_performing_arts",
+            "code": "PFA",
+            "name": "Sahne Sanatları",
+            "nameEn": "Performing Arts",
+            "order": 1,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_tiyatro",
+                "code": "TTR",
+                "name": "Tiyatro",
+                "nameEn": "Theater",
+                "level": "beginner",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 20,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_diksiyon",
+                "code": "DKS",
+                "name": "Diksiyon",
+                "nameEn": "Diction",
+                "level": "beginner",
+                "duration": 32,
+                "sessionCount": 16,
+                "maxStudents": 15,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_drama",
+                "code": "DRM",
+                "name": "Drama",
+                "nameEn": "Drama",
+                "level": "intermediate",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 18,
+                "prerequisites": ["crs_tiyatro"],
+                "isActive": true
+              },
+              {
+                "id": "crs_hitabet",
+                "code": "HTB",
+                "name": "Hitabet",
+                "nameEn": "Public Speaking",
+                "level": "intermediate",
+                "duration": 36,
+                "sessionCount": 18,
+                "maxStudents": 15,
+                "prerequisites": ["crs_diksiyon"],
+                "isActive": true
+              },
+              {
+                "id": "crs_radyo",
+                "code": "RDY",
+                "name": "Radyo Sunuculuğu",
+                "nameEn": "Radio Hosting",
+                "level": "advanced",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 12,
+                "prerequisites": ["crs_hitabet"],
+                "isActive": true
+              },
+              {
+                "id": "crs_medya_akademisi",
+                "code": "EMA",
+                "name": "Esenler Medya Akademisi",
+                "nameEn": "Esenler Media Academy",
+                "level": "advanced",
+                "duration": 64,
+                "sessionCount": 32,
+                "maxStudents": 15,
+                "prerequisites": ["crs_radyo"],
+                "isActive": true
+              }
+            ]
+          },
+          {
+            "id": "sub_music",
+            "code": "MSC",
+            "name": "Müzik",
+            "nameEn": "Music",
+            "order": 2,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_gitar",
+                "code": "GTR",
+                "name": "Gitar",
+                "nameEn": "Guitar",
+                "level": "beginner",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 10,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_piyano",
+                "code": "PN",
+                "name": "Piyano",
+                "nameEn": "Piano",
+                "level": "beginner",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 8,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_baglama",
+                "code": "BGM",
+                "name": "Bağlama",
+                "nameEn": "Bağlama",
+                "level": "beginner",
+                "duration": 36,
+                "sessionCount": 18,
+                "maxStudents": 12,
+                "prerequisites": [],
+                "isActive": true
+              }
+            ]
+          },
+          {
+            "id": "sub_crafts",
+            "code": "CRF",
+            "name": "El Sanatları",
+            "nameEn": "Handicrafts",
+            "order": 3,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_ebru",
+                "code": "EBR",
+                "name": "Ebru",
+                "nameEn": "Ebru Art",
+                "level": "beginner",
+                "duration": 32,
+                "sessionCount": 16,
+                "maxStudents": 12,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_seramik",
+                "code": "SRM",
+                "name": "Seramik",
+                "nameEn": "Ceramics",
+                "level": "beginner",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 10,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_cini",
+                "code": "CN",
+                "name": "Çini boyama",
+                "nameEn": "Tile Painting",
+                "level": "intermediate",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 10,
+                "prerequisites": ["crs_seramik"],
+                "isActive": true
+              },
+              {
+                "id": "crs_dikis_nakis",
+                "code": "DN",
+                "name": "Dikiş Nakış",
+                "nameEn": "Embroidery",
+                "level": "beginner",
+                "duration": 36,
+                "sessionCount": 18,
+                "maxStudents": 15,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_kendi_evin",
+                "code": "KEU",
+                "name": "Kendi Evinin Ustası ol",
+                "nameEn": "DIY Home Skills",
+                "level": "beginner",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 20,
+                "prerequisites": [],
+                "isActive": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cat_sports",
+        "code": "SPT",
+        "name": "Spor Kursları",
+        "nameEn": "Sports Courses",
+        "order": 3,
+        "isActive": true,
+        "metadata": {
+          "icon": "sports",
+          "color": "#4CAF50",
+          "description": "Spor ve fitness odaklı kurslar"
+        },
+        "subcategories": [
+          {
+            "id": "sub_team_sports",
+            "code": "TMS",
+            "name": "Takım Sporları",
+            "nameEn": "Team Sports",
+            "order": 1,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_futbol",
+                "code": "FTB",
+                "name": "Futbol",
+                "nameEn": "Football",
+                "level": "beginner",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 22,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_basketbol",
+                "code": "BSK",
+                "name": "Basketbol",
+                "nameEn": "Basketball",
+                "level": "beginner",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 20,
+                "prerequisites": [],
+                "isActive": true
+              }
+            ]
+          },
+          {
+            "id": "sub_individual_sports",
+            "code": "INS",
+            "name": "Bireysel Sporlar",
+            "nameEn": "Individual Sports",
+            "order": 2,
+            "isActive": true,
+            "courses": [
+              {
+                "id": "crs_yuzme",
+                "code": "YZM",
+                "name": "Yüzme",
+                "nameEn": "Swimming",
+                "level": "beginner",
+                "duration": 32,
+                "sessionCount": 16,
+                "maxStudents": 15,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_tenis",
+                "code": "TNS",
+                "name": "Tenis",
+                "nameEn": "Tennis",
+                "level": "beginner",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 8,
+                "prerequisites": [],
+                "isActive": true
+              },
+              {
+                "id": "crs_serbest_yuzme",
+                "code": "SYZ",
+                "name": "Serbest Yüzme",
+                "nameEn": "Free Swimming",
+                "level": "intermediate",
+                "duration": 40,
+                "sessionCount": 20,
+                "maxStudents": 15,
+                "prerequisites": ["crs_yuzme"],
+                "isActive": true
+              },
+              {
+                "id": "crs_dalis",
+                "code": "DLS",
+                "name": "Dalış",
+                "nameEn": "Diving",
+                "level": "advanced",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 10,
+                "prerequisites": ["crs_yuzme"],
+                "isActive": true
+              },
+              {
+                "id": "crs_kurek",
+                "code": "KRK",
+                "name": "Kürek Sporları",
+                "nameEn": "Rowing",
+                "level": "intermediate",
+                "duration": 48,
+                "sessionCount": 24,
+                "maxStudents": 12,
+                "prerequisites": ["crs_yuzme"],
+                "isActive": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "facilities": {
+    "classrooms": [
+      {
+        "id": "cls_atolye_1",
+        "name": "Atölye 1",
+        "unitId": "unit_kadir_topbas",
+        "type": "workshop",
+        "capacity": 15,
+        "equipment": ["tables", "chairs", "storage"],
+        "isActive": true
+      },
+      {
+        "id": "cls_derslik_1",
+        "name": "Derslik 1",
+        "unitId": "unit_kadir_topbas",
+        "type": "classroom",
+        "capacity": 25,
+        "equipment": ["projector", "whiteboard", "tables", "chairs"],
+        "isActive": true
+      },
+      {
+        "id": "cls_salon_1",
+        "name": "Salon 1",
+        "unitId": "unit_kadir_topbas",
+        "type": "theater",
+        "capacity": 100,
+        "equipment": ["stage", "lighting", "sound_system"],
+        "isActive": true
+      }
+    ]
+  },
+  "roles": {
+    "definitions": [
+      {
+        "id": "role_admin",
+        "name": "Administrator",
+        "nameTr": "Yönetici",
+        "level": 100,
+        "permissions": ["*"],
+        "description": "Full system access"
+      },
+      {
+        "id": "role_manager",
+        "name": "Manager",
+        "nameTr": "Müdür",
+        "level": 80,
+        "permissions": [
+          "courses.read",
+          "courses.write",
+          "courses.delete",
+          "students.read",
+          "students.write",
+          "instructors.read",
+          "instructors.write",
+          "reports.read"
+        ],
+        "description": "Department management access"
+      },
+      {
+        "id": "role_instructor",
+        "name": "Instructor",
+        "nameTr": "Eğitmen",
+        "level": 50,
+        "permissions": [
+          "courses.read",
+          "students.read",
+          "attendance.write",
+          "grades.write"
+        ],
+        "description": "Instructor access"
+      },
+      {
+        "id": "role_staff",
+        "name": "Staff",
+        "nameTr": "Personel",
+        "level": 30,
+        "permissions": [
+          "courses.read",
+          "students.read"
+        ],
+        "description": "Staff access"
+      },
+      {
+        "id": "role_student",
+        "name": "Student",
+        "nameTr": "Kursiyer",
+        "level": 10,
+        "permissions": [
+          "my_courses.read",
+          "my_attendance.read",
+          "my_grades.read"
+        ],
+        "description": "Student access"
+      }
+    ]
+  },
+  "permissions": {
+    "resources": [
+      {
+        "id": "res_courses",
+        "name": "Courses",
+        "actions": ["read", "write", "delete"]
+      },
+      {
+        "id": "res_students",
+        "name": "Students",
+        "actions": ["read", "write", "delete"]
+      },
+      {
+        "id": "res_instructors",
+        "name": "Instructors",
+        "actions": ["read", "write", "delete"]
+      },
+      {
+        "id": "res_attendance",
+        "name": "Attendance",
+        "actions": ["read", "write"]
+      },
+      {
+        "id": "res_grades",
+        "name": "Grades",
+        "actions": ["read", "write"]
+      },
+      {
+        "id": "res_reports",
+        "name": "Reports",
+        "actions": ["read"]
+      }
+    ]
+  },
+  "ui": {
+    "navigation": {
+      "main": [
+        {
+          "id": "nav_dashboard",
+          "title": "Dashboard",
+          "titleTr": "Panel",
+          "icon": "dashboard",
+          "route": "/dashboard",
+          "order": 1,
+          "roles": ["role_admin", "role_manager", "role_instructor", "role_staff"]
+        },
+        {
+          "id": "nav_courses",
+          "title": "Courses",
+          "titleTr": "Kurslar",
+          "icon": "school",
+          "route": "/courses",
+          "order": 2,
+          "roles": ["role_admin", "role_manager", "role_instructor", "role_staff"]
+        },
+        {
+          "id": "nav_students",
+          "title": "Students",
+          "titleTr": "Kursiyerler",
+          "icon": "people",
+          "route": "/students",
+          "order": 3,
+          "roles": ["role_admin", "role_manager", "role_instructor"]
+        },
+        {
+          "id": "nav_instructors",
+          "title": "Instructors",
+          "titleTr": "Eğitmenler",
+          "icon": "person",
+          "route": "/instructors",
+          "order": 4,
+          "roles": ["role_admin", "role_manager"]
+        },
+        {
+          "id": "nav_reports",
+          "title": "Reports",
+          "titleTr": "Raporlar",
+          "icon": "assessment",
+          "route": "/reports",
+          "order": 5,
+          "roles": ["role_admin", "role_manager"]
+        },
+        {
+          "id": "nav_settings",
+          "title": "Settings",
+          "titleTr": "Ayarlar",
+          "icon": "settings",
+          "route": "/settings",
+          "order": 6,
+          "roles": ["role_admin"]
+        }
+      ]
+    },
+    "menu": {
+      "sections": [
+        {
+          "id": "sec_management",
+          "label": "Management",
+          "labelTr": "Yönetim",
+          "order": 1,
+          "items": [
+            {
+              "id": "menu_directors",
+              "title": "Directors",
+              "titleTr": "Müdürlükler",
+              "type": "item",
+              "icon": "supervisor_account",
+              "route": "/management/directors",
+              "order": 1
+            },
+            {
+              "id": "menu_departments",
+              "title": "Departments",
+              "titleTr": "Birimler",
+              "type": "expandable",
+              "icon": "business",
+              "route": "/management/departments",
+              "order": 2,
+              "children": ["dept_kultur", "dept_genclik", "dept_kadin"]
+            },
+            {
+              "id": "menu_units",
+              "title": "Units",
+              "titleTr": "Alt Birimler",
+              "type": "expandable",
+              "icon": "location_city",
+              "route": "/management/units",
+              "order": 3,
+              "children": ["unit_kadir_topbas", "unit_dede_torun", "unit_15_temmuz", "unit_mehmet_ocalan", "unit_esma_biltaci"]
+            },
+            {
+              "id": "menu_seasons",
+              "title": "Seasons",
+              "titleTr": "Dönemler",
+              "type": "expandable",
+              "icon": "date_range",
+              "route": "/management/seasons",
+              "order": 4,
+              "children": ["season_cemil_meric", "season_kadin_aile", "season_naim_suleymanoglu"]
+            }
+          ]
+        },
+        {
+          "id": "sec_curriculum",
+          "label": "Curriculum",
+          "labelTr": "Müfredat",
+          "order": 2,
+          "items": [
+            {
+              "id": "menu_categories",
+              "title": "Categories",
+              "titleTr": "Branşlar",
+              "type": "expandable",
+              "icon": "category",
+              "route": "/curriculum/categories",
+              "order": 1,
+              "children": ["cat_education", "cat_art", "cat_sports"]
+            },
+            {
+              "id": "menu_subcategories",
+              "title": "Subcategories",
+              "titleTr": "Alanlar",
+              "type": "expandable",
+              "icon": "layers",
+              "route": "/curriculum/subcategories",
+              "order": 2
+            },
+            {
+              "id": "menu_courses",
+              "title": "Courses",
+              "titleTr": "Dersler",
+              "type": "expandable",
+              "icon": "book",
+              "route": "/curriculum/courses",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "id": "sec_operations",
+          "label": "Operations",
+          "labelTr": "Operasyonlar",
+          "order": 3,
+          "items": [
+            {
+              "id": "menu_filter",
+              "title": "Course Filter",
+              "titleTr": "Kur Filtrelemesi",
+              "type": "operation",
+              "icon": "filter_alt",
+              "route": "/operations/filter",
+              "order": 1
+            },
+            {
+              "id": "menu_new_course",
+              "title": "New Course",
+              "titleTr": "Kurs Tanımlama",
+              "type": "operation",
+              "icon": "add_box",
+              "route": "/operations/new-course",
+              "order": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "localization": {
+    "tr": {
+      "common": {
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "delete": "Sil",
+        "edit": "Düzenle",
+        "add": "Ekle",
+        "search": "Ara",
+        "filter": "Filtrele",
+        "export": "Dışa Aktar",
+        "import": "İçe Aktar",
+        "loading": "Yükleniyor...",
+        "error": "Hata",
+        "success": "Başarılı",
+        "warning": "Uyarı",
+        "info": "Bilgi"
+      },
+      "validation": {
+        "required": "Bu alan zorunludur",
+        "email": "Geçerli bir e-posta adresi giriniz",
+        "phone": "Geçerli bir telefon numarası giriniz",
+        "minLength": "En az {min} karakter giriniz",
+        "maxLength": "En fazla {max} karakter giriniz",
+        "numeric": "Sadece sayısal değer giriniz"
+      }
+    },
+    "en": {
+      "common": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "add": "Add",
+        "search": "Search",
+        "filter": "Filter",
+        "export": "Export",
+        "import": "Import",
+        "loading": "Loading...",
+        "error": "Error",
+        "success": "Success",
+        "warning": "Warning",
+        "info": "Info"
+      },
+      "validation": {
+        "required": "This field is required",
+        "email": "Please enter a valid email address",
+        "phone": "Please enter a valid phone number",
+        "minLength": "Please enter at least {min} characters",
+        "maxLength": "Please enter at most {max} characters",
+        "numeric": "Please enter only numeric values"
+      }
+    }
+  },
+  "settings": {
+    "course": {
+      "defaultSessionDuration": 90,
+      "maxSessionDuration": 180,
+      "minSessionDuration": 30,
+      "defaultCapacity": 20,
+      "maxCapacity": 50,
+      "minCapacity": 5,
+      "allowWaitlist": true,
+      "waitlistCapacity": 10,
+      "minAgeDefault": 7,
+      "maxAgeDefault": 99,
+      "requireParentalConsent": true,
+      "parentalConsentAge": 18
+    },
+    "registration": {
+      "openRegistrationDaysBefore": 30,
+      "closeRegistrationDaysAfter": 7,
+      "allowLateRegistration": true,
+      "lateRegistrationFee": 50,
+      "refundPolicy": {
+        "fullRefundDaysBefore": 7,
+        "partialRefundDaysBefore": 3,
+        "partialRefundPercentage": 50,
+        "noRefundAfter": 0
+      }
+    },
+    "attendance": {
+      "requireAttendance": true,
+      "minAttendancePercentage": 70,
+      "allowExcusedAbsence": true,
+      "maxExcusedAbsences": 3
+    },
+    "grading": {
+      "scale": "percentage",
+      "passingGrade": 60,
+      "maxGrade": 100,
+      "minGrade": 0,
+      "allowGradeAppeal": true,
+      "gradeAppealDays": 7
+    }
+  },
+  "audit": {
+    "enabled": true,
+    "logLevel": "info",
+    "retentionDays": 365,
+    "events": [
+      "course.created",
+      "course.updated",
+      "course.deleted",
+      "student.enrolled",
+      "student.unenrolled",
+      "attendance.recorded",
+      "grade.assigned",
+      "user.login",
+      "user.logout",
+      "permission.granted",
+      "permission.revoked"
+    ]
+  }
+}

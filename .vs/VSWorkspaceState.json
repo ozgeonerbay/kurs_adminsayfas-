@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\build",
+    "\\build\\0111f2653df948f4a6fdf6119b274b5f",
+    "\\build\\flutter_assets",
+    "\\build\\flutter_assets\\assets",
+    "\\build\\flutter_assets\\fonts",
+    "\\build\\native_assets",
+    "\\lib",
+    "\\lib\\core",
+    "\\lib\\features\\dashboard\\data"
+  ],
+  "SelectedNode": "\\lib\\main.dart",
+  "PreviewInSolutionExplorer": false
+}
